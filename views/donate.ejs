@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Donate Food</title>
+  <link rel="stylesheet" href="/public/styles.css">
+</head>
+<body>
+  <h1>Donate Food</h1>
+  <% if (typeof error_msg !== 'undefined' && error_msg.length > 0) { %>
+    <div style="color:red"><%= error_msg %></div>
+  <% } %>
+  <form action="/donate" method="POST">
+    <label>Food Description:</label><br>
+    <textarea name="food_description" required></textarea><br>
+    <label>Quantity:</label><br>
+    <input type="number" name="quantity" min="1" required><br>
+    <label>Pickup Address:</label><br>
+    <input type="text" name="pickup_address" required><br>
+    <button type="submit">Submit Donation</button>
+  </form>
+  <p><a href="/donations">View All Donations</a></p>
+  <p><a href="/">Home</a></p>
+</body>
+</html>

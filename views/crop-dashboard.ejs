@@ -1,0 +1,404 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Crop Dashboard - Marketplace</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link rel="stylesheet" href="/style.css">
+  <link rel="stylesheet" href="/cart.css">
+  <link rel="stylesheet" href="/payment.css">
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+</head>
+<body>
+  <header class="header">
+    <div class="container">
+      <div class="logo">
+        <i class="fas fa-seedling"></i>
+        <h1>Crop Dashboard</h1>
+      </div>
+      <nav class="nav">
+        <span>Welcome, <%= user.name %>!</span>
+        <a href="/category-selection" class="nav-btn">
+          <i class="fas fa-arrow-left"></i>
+          Back to Categories
+        </a>
+        <a href="/logout" class="nav-btn logout-btn">
+          <i class="fas fa-sign-out-alt"></i>
+          Logout
+        </a>
+      </nav>
+    </div>
+  </header>
+
+  <!-- Dashboard Section -->
+  <section id="dashboardSection" class="section active">
+    <div class="container">
+      <div class="dashboard-header">
+        <h2>Welcome to Crop Marketplace, <%= user.name %>!</h2>
+        <p>Choose your action to manage your crops</p>
+      </div>
+
+      <div class="row justify-content-center">
+        <div class="col-lg-4 col-md-6 mb-4">
+          <div class="option-card" data-option="cropSeller">
+            <div class="option-icon">
+              <i class="fas fa-store"></i>
+            </div>
+            <div class="option-content">
+              <h3>Crop Seller</h3>
+              <p>Add your fresh crops to the marketplace</p>
+              <div class="option-features">
+                <span><i class="fas fa-check"></i> Upload Images</span>
+                <span><i class="fas fa-check"></i> Set Prices</span>
+                <span><i class="fas fa-check"></i> Manage Stock</span>
+              </div>
+            </div>
+            <div class="option-arrow">
+              <i class="fas fa-arrow-right"></i>
+            </div>
+          </div>
+        </div>
+
+        <div class="col-lg-4 col-md-6 mb-4">
+          <div class="option-card" data-option="cropBuyer">
+            <div class="option-icon">
+              <i class="fas fa-shopping-basket"></i>
+            </div>
+            <div class="option-content">
+              <h3>Crop Buyer</h3>
+              <p>Browse and purchase crops from other farmers</p>
+              <div class="option-features">
+                <span><i class="fas fa-check"></i> Browse Crops</span>
+                <span><i class="fas fa-check"></i> Real-time Stock</span>
+                <span><i class="fas fa-check"></i> Easy Booking</span>
+              </div>
+            </div>
+            <div class="option-arrow">
+              <i class="fas fa-arrow-right"></i>
+            </div>
+          </div>
+        </div>
+
+        <div class="col-lg-4 col-md-6 mb-4">
+          <div class="option-card" data-option="locationTracker">
+            <div class="option-icon">
+              <i class="fas fa-map-marker-alt"></i>
+            </div>
+            <div class="option-content">
+              <h3>Location Tracker</h3>
+              <p>Track your location and find nearby crops</p>
+              <div class="option-features">
+                <span><i class="fas fa-check"></i> Live Location</span>
+                <span><i class="fas fa-check"></i> Route Planning</span>
+                <span><i class="fas fa-check"></i> Nearby Search</span>
+              </div>
+            </div>
+            <div class="option-arrow">
+              <i class="fas fa-arrow-right"></i>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Crop Seller Section -->
+  <section id="cropSellerSection" class="section">
+    <div class="container">
+      <div class="page-header">
+        <button id="backToDashboard" class="back-btn">
+          <i class="fas fa-arrow-left"></i>
+          Back to Dashboard
+        </button>
+        <h2>Crop Seller</h2>
+      </div>
+
+      <div class="row">
+        <div class="col-lg-6 col-md-12 mb-4">
+          <div class="form-container">
+            <h3>Add New Crop</h3>
+            <form id="cropForm" class="crop-form">
+              <div class="form-group">
+                <label for="cropName">Crop Name</label>
+                <input type="text" id="cropName" class="form-control" required placeholder="Enter crop name">
+              </div>
+
+              <div class="form-group">
+                <label for="cropImage">Crop Image</label>
+                <div class="image-upload">
+                  <input type="file" id="cropImage" accept="image/*" required>
+                  <div class="upload-area">
+                    <i class="fas fa-cloud-upload-alt"></i>
+                    <p>Click to upload image</p>
+                  </div>
+                  <div id="imagePreview" class="image-preview"></div>
+                </div>
+              </div>
+
+              <div class="row">
+                <div class="col-md-6">
+                  <div class="form-group">
+                    <label for="cropQuantity">Quantity (kg)</label>
+                    <input type="number" id="cropQuantity" class="form-control" min="0.1" step="0.1" required placeholder="0.0">
+                  </div>
+                </div>
+                <div class="col-md-6">
+                  <div class="form-group">
+                    <label for="cropPrice">Price per kg (₹)</label>
+                    <input type="number" id="cropPrice" class="form-control" min="0" step="1" required placeholder="0">
+                  </div>
+                </div>
+              </div>
+
+              <div class="row">
+                <div class="col-md-6">
+                  <div class="form-group">
+                    <label for="cropFreshness">Freshness Duration (days)</label>
+                    <input type="number" id="cropFreshness" class="form-control" min="1" required placeholder="1">
+                  </div>
+                </div>
+                <div class="col-md-6">
+                  <div class="form-group">
+                    <label for="cropType">Type of Crop</label>
+                    <select id="cropType" class="form-select" required>
+                      <option value="">Select crop type</option>
+                      <option value="organic">Organic</option>
+                      <option value="hybrid">Hybrid</option>
+                      <option value="traditional">Traditional</option>
+                    </select>
+                  </div>
+                </div>
+              </div>
+
+              <div class="form-group">
+                <label for="cropDescription">Description</label>
+                <textarea id="cropDescription" class="form-control" rows="4" placeholder="Describe your crop..."></textarea>
+              </div>
+
+              <div class="form-group">
+                <label for="cropLocation"><i class="fas fa-location-dot"></i> Crop Location</label>
+                <input type="text" id="cropLocation" class="form-control" required placeholder="Enter address">
+              </div>
+
+              <button type="submit" class="submit-btn">
+                <i class="fas fa-plus"></i>
+                Add Crop
+              </button>
+            </form>
+          </div>
+        </div>
+
+        <div class="col-lg-6 col-md-12">
+          <div class="my-crops">
+            <h3>My Crops</h3>
+            <div id="myCropsGrid" class="crops-grid">
+              <!-- My crops will be displayed here -->
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Crop Buyer Section -->
+  <section id="cropBuyerSection" class="section">
+    <div class="container">
+      <div class="page-header">
+        <button id="backToDashboard2" class="back-btn">
+          <i class="fas fa-arrow-left"></i>
+          Back to Dashboard
+        </button>
+        <h2>Crop Buyer</h2>
+        <button class="cart-btn" onclick="showCart()" style="position: relative; display: none;">
+          <i class="fas fa-shopping-cart"></i>
+          Cart (<span id="buyerCartCount">0</span>)
+        </button>
+      </div>
+
+      <div class="buyer-content">
+        <div class="row mb-4">
+          <div class="col-md-6">
+            <div class="search-box">
+              <i class="fas fa-search"></i>
+              <input type="text" id="cropSearch" class="form-control" placeholder="Search crops...">
+            </div>
+          </div>
+          <div class="col-md-3">
+            <select id="cropCategory" class="form-select category-select">
+              <option value="">All Categories</option>
+              <option value="vegetables">Vegetables</option>
+              <option value="fruits">Fruits</option>
+              <option value="grains">Grains</option>
+              <option value="pulses">Pulses</option>
+            </select>
+          </div>
+          <div class="col-md-3">
+            <select id="cropTypeFilter" class="form-select category-select">
+              <option value="">All Types</option>
+              <option value="organic">Organic</option>
+              <option value="hybrid">Hybrid</option>
+              <option value="traditional">Traditional</option>
+            </select>
+          </div>
+        </div>
+
+        <div id="cropsGrid" class="crops-grid">
+          <!-- Available crops will be displayed here -->
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Cart Modal -->
+  <div id="cartModal" class="modal">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h3>Shopping Cart</h3>
+        <span class="close">&times;</span>
+      </div>
+      <div class="modal-body">
+        <div id="cartItems"></div>
+        <div class="cart-total">
+          <h4>Total: ₹<span id="cartTotal">0</span></h4>
+        </div>
+      </div>
+      <div class="modal-footer">
+        <button id="checkoutBtn" class="checkout-btn">
+          <i class="fas fa-credit-card"></i>
+          Place Order
+        </button>
+        <button id="clearCartBtn" class="clear-btn">
+          <i class="fas fa-trash"></i>
+          Clear Cart
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Payment Modal -->
+  <div id="paymentModal" class="modal">
+    <div class="modal-content payment-modal-content">
+      <div class="payment-header">
+        <h3><i class="fas fa-credit-card"></i> Secure Payment</h3>
+        <span class="close" onclick="closeModal('paymentModal')">&times;</span>
+      </div>
+      <div class="payment-body">
+        <!-- Order Summary -->
+        <div class="order-summary">
+          <h4><i class="fas fa-receipt"></i> Order Summary</h4>
+          <div id="orderSummary"></div>
+          <div class="order-item">
+            <span><strong>Total Amount</strong></span>
+            <span><strong id="totalAmount">₹0.00</strong></span>
+          </div>
+        </div>
+
+        <!-- Payment Methods -->
+        <div class="payment-methods">
+          <div class="payment-method" data-method="card" onclick="selectPaymentMethod('card')">
+            <i class="fas fa-credit-card"></i>
+            <h4>Card Payment</h4>
+            <p>Debit/Credit Card</p>
+          </div>
+          <div class="payment-method" data-method="upi" onclick="selectPaymentMethod('upi')">
+            <i class="fab fa-google-pay"></i>
+            <h4>UPI Payment</h4>
+            <p>Google Pay, PhonePe, Paytm</p>
+          </div>
+        </div>
+
+        <!-- Card Payment Form -->
+        <div id="cardForm" class="payment-form">
+          <h4><i class="fas fa-credit-card"></i> Card Details</h4>
+          <div class="form-group">
+            <label>Card Number</label>
+            <input type="text" id="cardNumber" class="card-input" placeholder="1234 5678 9012 3456" maxlength="19" oninput="formatCardNumber(this)">
+          </div>
+          <div class="form-row">
+            <div class="form-group">
+              <label>Expiry Date</label>
+              <input type="text" id="expiryDate" placeholder="MM/YY" maxlength="5" oninput="formatExpiryDate(this)">
+            </div>
+            <div class="form-group">
+              <label>CVV</label>
+              <input type="text" id="cvv" class="cvv-input" placeholder="123" maxlength="3">
+            </div>
+          </div>
+          <div class="form-group">
+            <label>Cardholder Name</label>
+            <input type="text" id="cardName" placeholder="John Doe">
+          </div>
+          <button onclick="processCardPayment()" class="btn btn-success" style="width: 100%; padding: 15px; margin-top: 15px;">
+            <i class="fas fa-lock"></i> Pay Securely
+          </button>
+        </div>
+
+        <!-- UPI Payment Form -->
+        <div id="upiForm" class="payment-form">
+          <h4><i class="fab fa-google-pay"></i> UPI Payment</h4>
+          <p>Scan the QR code with any UPI app to pay</p>
+          <div id="qrCode"></div>
+          <button onclick="generateUPIQR()" class="btn btn-primary" style="width: 100%; padding: 15px;">
+            <i class="fas fa-qrcode"></i> Generate QR Code
+          </button>
+          <div id="upiConfirmation" style="display: none;"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Item Detail Modal -->
+  <div id="itemModal" class="modal">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h3 id="modalTitle">Crop Details</h3>
+        <span class="close">&times;</span>
+      </div>
+      <div class="modal-body">
+        <div id="modalContent"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Location Tracker Section -->
+  <section id="locationTrackerSection" class="section">
+    <div class="container">
+      <div class="page-header">
+        <button id="backToDashboard3" class="back-btn">
+          <i class="fas fa-arrow-left"></i>
+          Back to Dashboard
+        </button>
+        <h2>Location Tracker</h2>
+      </div>
+      <div class="row justify-content-center">
+        <div class="col-12 text-center">
+          <a href="/location" class="btn btn-primary btn-lg">
+            <i class="fas fa-map-marker-alt"></i> Open Live Location & Route Map
+          </a>
+        </div>        <a href="/location" class="btn btn-primary btn-lg">
+          <i class="fas fa-map-marker-alt"></i> Open Live Location & Route Map
+        </a>        <a href="/location" class="btn btn-primary btn-lg">
+          <i class="fas fa-map-marker-alt"></i> Open Live Location & Route Map
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- Floating Cart Button -->
+  <button class="cart-btn" onclick="showCart()" style="display: none;">
+    <i class="fas fa-shopping-cart"></i>
+    Cart (<span id="floatingCartCount">0</span>)
+  </button>
+
+  <!-- Notification Container -->
+  <div id="notificationContainer"></div>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/qrcode@1.5.3/build/qrcode.min.js"></script>
+  <script src="/payment.js"></script>
+  <script src="/crop.js"></script>
+</body>
+</html>

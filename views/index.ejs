@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Food Donation Platform</title>
+  <style>
+    body { font-family: Arial, sans-serif; margin: 40px; }
+    .alert { padding: 10px; margin: 10px 0; border-radius: 4px; }
+    .alert-success { background: #d4edda; color: #155724; }
+    .alert-danger { background: #f8d7da; color: #721c24; }
+  </style>
+</head>
+<body>
+  <% if (success_msg) { %>
+    <div class="alert alert-success"><%= success_msg %></div>
+  <% } %>
+  <% if (error_msg) { %>
+    <div class="alert alert-danger"><%= error_msg %></div>
+  <% } %>
+  
+  <h1>Welcome to the Food Donation Platform</h1>
+  <p>This is the home page. Please <a href="/login">login</a> or <a href="/register">register</a> to continue.</p>
+</body>
+</html>

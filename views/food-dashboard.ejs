@@ -1,0 +1,356 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Food Dashboard - Food Donation</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link rel="stylesheet" href="/food[1].css">
+  <link rel="stylesheet" href="/style.css">
+  <link rel="stylesheet" href="/cart.css">
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+  <style>
+    .form-group label i { margin-right: 8px; width: 20px; text-align: center; }
+    .image-preview-container { display: flex; flex-direction: column; gap: 10px; }
+    .image-preview { max-width: 100%; height: 150px; object-fit: cover; border-radius: 8px; display: none; }
+    .datetime-group { display: flex; gap: 15px; }
+    .datetime-group .form-group { flex: 1; }
+    #locationMap { height: 400px; width: 100%; border-radius: 8px; margin-bottom: 15px; }
+    #locationControls { background: white; padding: 10px; border-radius: 8px; box-shadow: 0 2px 6px rgba(0, 0, 0, 0.1); margin-bottom: 15px; }
+    #locationControls input, #locationControls button { padding: 8px 12px; font-size: 14px; border: 1px solid #ddd; border-radius: 4px; margin-right: 10px; }
+    #locationControls button { background: #007bff; color: white; border: none; cursor: pointer; }
+    #locationControls button:hover { background: #0056b3; }
+    .location-info { background: #f8f9fa; padding: 10px; border-radius: 8px; margin-bottom: 15px; }
+    .location-info p { margin: 5px 0; font-size: 14px; }
+    .location-info strong { color: #007bff; }
+    .location-picker-container { display: flex; gap: 10px; margin-bottom: 10px; }
+    .location-picker-container .btn { flex: 1; font-size: 12px; padding: 8px 12px; }
+    .location-picker-container .btn i { margin-right: 5px; }
+  </style>
+</head>
+<body>
+  <header class="header">
+    <div class="container">
+      <div class="logo">
+        <i class="fas fa-seedling"></i>
+        <h1>Food Dashboard</h1>
+      </div>
+      <nav class="nav">
+        <% if (user) { %>
+          <span>Welcome, <%= user.name %>!</span>
+        <% } %>
+        <a href="/logout" class="nav-btn logout-btn">
+          <i class="fas fa-sign-out-alt"></i>
+          Logout
+        </a>
+      </nav>
+    </div>
+  </header>
+
+  <section id="dashboardSection" class="section active">
+    <div class="container">
+      <div class="dashboard-header">
+        <h2>Welcome, <%= user ? user.name : 'User' %>!</h2>
+        <p>Choose your action to manage food donations</p>
+      </div>
+
+      <div class="row justify-content-center">
+        <div class="col-lg-4 col-md-6 mb-4">
+          <div class="option-card" data-option="foodDonor">
+            <div class="option-icon">
+              <i class="fas fa-store"></i>
+            </div>
+            <div class="option-content">
+              <h3>Food Donor</h3>
+              <p>Add your food donations to the marketplace</p>
+              <div class="option-features">
+                <span><i class="fas fa-check"></i> Upload Images</span>
+                <span><i class="fas fa-check"></i> Set Details</span>
+                <span><i class="fas fa-check"></i> Manage Stock</span>
+              </div>
+            </div>
+            <div class="option-arrow">
+              <i class="fas fa-arrow-right"></i>
+            </div>
+          </div>
+        </div>
+
+        <div class="col-lg-4 col-md-6 mb-4">
+          <div class="option-card" data-option="foodReceiver">
+            <div class="option-icon">
+              <i class="fas fa-shopping-basket"></i>
+            </div>
+            <div class="option-content">
+              <h3>Food Receiver</h3>
+              <p>Browse and receive food donations</p>
+              <div class="option-features">
+                <span><i class="fas fa-check"></i> Browse Donations</span>
+                <span><i class="fas fa-check"></i> Real-time Stock</span>
+                <span><i class="fas fa-check"></i> Easy Request</span>
+              </div>
+            </div>
+            <div class="option-arrow">
+              <i class="fas fa-arrow-right"></i>
+            </div>
+          </div>
+        </div>
+
+        <div class="col-lg-4 col-md-6 mb-4">
+          <div class="option-card" data-option="locationTracker">
+            <div class="option-icon">
+              <i class="fas fa-map-marker-alt"></i>
+            </div>
+            <div class="option-content">
+              <h3>Location Tracker</h3>
+              <p>Track your location and find nearby donations</p>
+              <div class="option-features">
+                <span><i class="fas fa-check"></i> Live Location</span>
+                <span><i class="fas fa-check"></i> Route Planning</span>
+                <span><i class="fas fa-check"></i> Nearby Search</span>
+              </div>
+            </div>
+            <div class="option-arrow">
+              <i class="fas fa-arrow-right"></i>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Food Donor Section -->
+  <section id="foodDonorSection" class="section">
+    <div class="container">
+      <div class="page-header">
+        <button id="backToDashboard" class="back-btn">
+          <i class="fas fa-arrow-left"></i>
+          Back to Dashboard
+        </button>
+        <h2>Food Donor</h2>
+      </div>
+
+      <div class="row">
+        <div class="col-lg-6 col-md-12 mb-4">
+          <div class="form-container">
+            <h3>Add New Food Donation</h3>
+            <form id="foodForm" class="food-form">
+              <div class="form-group">
+                <label for="foodName"><i class="fas fa-utensils"></i> Food Name</label>
+                <input type="text" id="foodName" class="form-control" required placeholder="Enter food name">
+              </div>
+
+              <div class="row">
+                <div class="col-md-6">
+                  <div class="form-group">
+                    <label for="foodQuantity"><i class="fas fa-box-open"></i> Quantity</label>
+                    <input type="text" id="foodQuantity" class="form-control" required placeholder="e.g., 5 plates, 2kg">
+                  </div>
+                </div>
+                <div class="col-md-6">
+                  <div class="form-group">
+                    <label for="foodType"><i class="fas fa-utensils"></i> Food Type</label>
+                    <select id="foodType" class="form-select" required>
+                      <option value="">Select food type</option>
+                      <option value="veg">Vegetarian</option>
+                      <option value="non-veg">Non-Vegetarian</option>
+                      <option value="vegan">Vegan</option>
+                    </select>
+                  </div>
+                </div>
+              </div>
+
+              <div class="datetime-group">
+                <div class="form-group">
+                  <label for="preparationTime"><i class="fas fa-clock"></i> Preparation Time</label>
+                  <input type="datetime-local" id="preparationTime" class="form-control" required>
+                </div>
+                <div class="form-group">
+                  <label for="expiryTime"><i class="fas fa-hourglass-end"></i> Expiry Time</label>
+                  <input type="datetime-local" id="expiryTime" class="form-control" required>
+                </div>
+              </div>
+
+              <div class="form-group">
+                <label for="pickupAddress"><i class="fas fa-map-marker-alt"></i> Pickup Address</label>
+                <textarea id="pickupAddress" class="form-control" rows="3" required placeholder="Enter complete pickup address"></textarea>
+              </div>
+
+              <div class="form-group">
+                <label for="location"><i class="fas fa-location-dot"></i> Location (Landmark)</label>
+                <input type="text" id="location" class="form-control" required placeholder="Enter nearby landmark">
+              </div>
+
+              <div class="form-group">
+                <label for="imageUrl"><i class="fas fa-image"></i> Image URL</label>
+                <input type="url" id="imageUrl" class="form-control" placeholder="Enter image URL">
+              </div>
+
+              <div class="form-group">
+                <label for="additionalNotes"><i class="fas fa-sticky-note"></i> Additional Notes</label>
+                <textarea id="additionalNotes" class="form-control" rows="3" placeholder="Any special instructions or notes"></textarea>
+              </div>
+
+              <button type="submit" class="submit-btn">
+                <i class="fas fa-plus"></i>
+                Add Food Donation
+              </button>
+            </form>
+          </div>
+        </div>
+
+        <div class="col-lg-6 col-md-12">
+          <div class="my-foods">
+            <h3>My Food Donations</h3>
+            <div id="myFoodsGrid" class="foods-grid">
+              <!-- My food donations will be displayed here -->
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Food Receiver Section -->
+  <section id="foodReceiverSection" class="section">
+    <div class="container">
+      <div class="page-header">
+        <button id="backToDashboard2" class="back-btn">
+          <i class="fas fa-arrow-left"></i>
+          Back to Dashboard
+        </button>
+        <h2>Food Receiver</h2>
+        <button class="cart-btn" onclick="showCart()">
+          <i class="fas fa-heart"></i>
+          Donation Requests (<span id="buyerCartCount">0</span>)
+        </button>
+      </div>
+
+      <div class="receiver-content">
+        <div class="row mb-4">
+          <div class="col-md-6">
+            <div class="search-box">
+              <i class="fas fa-search"></i>
+              <input type="text" id="foodSearch" class="form-control" placeholder="Search food donations...">
+            </div>
+          </div>
+          <div class="col-md-3">
+            <select id="foodCategory" class="form-select category-select">
+              <option value="">All Categories</option>
+              <option value="veg">Vegetarian</option>
+              <option value="non-veg">Non-Vegetarian</option>
+              <option value="vegan">Vegan</option>
+            </select>
+          </div>
+          <div class="col-md-3">
+            <select id="locationFilter" class="form-select category-select">
+              <option value="">All Locations</option>
+            </select>
+          </div>
+        </div>
+
+        <div id="foodsGrid" class="foods-grid">
+          <!-- Available food donations will be displayed here -->
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Location Tracker Section -->
+  <section id="locationTrackerSection" class="section">
+    <div class="container">
+      <div class="page-header">
+        <button id="backToDashboard3" class="back-btn">
+          <i class="fas fa-arrow-left"></i>
+          Back to Dashboard
+        </button>
+        <h2>Location Tracker</h2>
+      </div>
+      <div class="row justify-content-center">
+        <div class="col-12 text-center">
+          <a href="/location" class="btn btn-primary btn-lg">
+            <i class="fas fa-map-marker-alt"></i> Open Live Location & Route Map
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Cart Modal -->
+  <div id="cartModal" class="modal">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h3>Donation Cart</h3>
+        <span class="close">&times;</span>
+      </div>
+      <div class="modal-body">
+        <div id="cartItems"></div>
+        <div class="cart-total">
+          <h4>Total Items: <span id="cartTotal">0</span></h4>
+        </div>
+      </div>
+      <div class="modal-footer">
+        <button id="checkoutBtn" class="checkout-btn">
+          <i class="fas fa-heart"></i>
+          Submit Donation Request
+        </button>
+        <button id="clearCartBtn" class="clear-btn">
+          <i class="fas fa-trash"></i>
+          Clear Cart
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Item Detail Modal -->
+  <div id="itemModal" class="modal">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h3 id="modalTitle">Food Details</h3>
+        <span class="close">&times;</span>
+      </div>
+      <div class="modal-body">
+        <div id="modalContent"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Notification Container -->
+  <div id="notificationContainer"></div>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+
+  <script src="/food.js"></script>
+  <script>
+    // Function to show sections
+    function showSection(sectionId) {
+      document.querySelectorAll('.section').forEach(section => {
+        section.classList.remove('active');
+      });
+      const selectedSection = document.getElementById(sectionId);
+      if (selectedSection) {
+        selectedSection.classList.add('active');
+      }
+    }
+
+    // Add event listeners for option cards
+    document.addEventListener('DOMContentLoaded', function() {
+      document.querySelectorAll('.option-card').forEach(card => {
+        card.addEventListener('click', function() {
+          const option = this.dataset.option;
+          showSection(option + 'Section');
+        });
+      });
+
+      // Back button listeners
+      document.getElementById('backToDashboard')?.addEventListener('click', () => showSection('dashboardSection'));
+      document.getElementById('backToDashboard2')?.addEventListener('click', () => showSection('dashboardSection'));
+      document.getElementById('backToDashboard3')?.addEventListener('click', () => showSection('dashboardSection'));
+      
+      // Ensure location tracker section is properly handled
+      console.log('Location tracker section loaded:', document.getElementById('locationTrackerSection'));
+    });
+  </script>
+</body>
+</html>

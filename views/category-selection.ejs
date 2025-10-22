@@ -1,0 +1,215 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Choose Your Category</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;700&display=swap');
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Poppins', sans-serif;
+        }
+
+        body {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            position: relative;
+            overflow: hidden;
+            animation: fadeIn 1s ease-in-out;
+        }
+
+        body::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: url('/background.jpg') no-repeat center center;
+            background-size: cover;
+            filter: blur(5px);
+            z-index: 1;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+
+        .container {
+            width: 100%;
+            max-width: 600px;
+            margin: 0 auto;
+            position: relative;
+            z-index: 2;
+            text-align: center;
+        }
+
+        .logo {
+            font-size: 30px;
+            font-weight: bold;
+            margin-bottom: 30px;
+            padding: 10px;
+            border-radius: 5px;
+            background: linear-gradient(to right, #c08963, #88ed8c);
+            color: #244928;
+            text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.2);
+            transition: transform 0.3s;
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.3);
+        }
+
+        .selection-box {
+            padding: 40px;
+            background: rgba(255, 255, 255, 0.9);
+            border-radius: 15px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+            animation: slideIn 0.5s ease-in-out;
+        }
+
+        @keyframes slideIn {
+            from { transform: translateY(20px); opacity: 0; }
+            to { transform: translateY(0); opacity: 1; }
+        }
+
+        h2 {
+            font-size: 32px;
+            margin-bottom: 10px;
+            color: #3e6942;
+            text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.2);
+        }
+
+        .subtitle {
+            font-size: 18px;
+            color: #666;
+            margin-bottom: 40px;
+        }
+
+        .category-buttons {
+            display: flex;
+            gap: 30px;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+
+        .category-btn {
+            width: 200px;
+            height: 150px;
+            background: linear-gradient(135deg, #59bd43, #88ed8c);
+            border: none;
+            border-radius: 15px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.2);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            text-decoration: none;
+            color: white;
+        }
+
+        .category-btn:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 30px rgba(0, 0, 0, 0.3);
+            background: linear-gradient(135deg, #315630, #59bd43);
+        }
+
+        .category-btn i {
+            font-size: 48px;
+            margin-bottom: 15px;
+        }
+
+        .category-btn span {
+            font-size: 20px;
+            font-weight: 600;
+        }
+
+        .user-info {
+            position: absolute;
+            top: 20px;
+            right: 20px;
+            background: rgba(255, 255, 255, 0.8);
+            padding: 10px 15px;
+            border-radius: 20px;
+            font-size: 14px;
+            color: #3e6942;
+        }
+
+        .logout-btn {
+            position: absolute;
+            top: 20px;
+            left: 20px;
+            background: #dc3545;
+            color: white !important;
+            border: none;
+            padding: 10px 15px;
+            border-radius: 20px;
+            cursor: pointer;
+            text-decoration: none;
+            font-size: 14px;
+            transition: background 0.3s;
+            z-index: 10;
+            display: inline-block;
+        }
+
+        .logout-btn:hover {
+            background: #c82333;
+            color: white !important;
+            text-decoration: none;
+        }
+
+        @media (max-width: 600px) {
+            .category-buttons {
+                flex-direction: column;
+                align-items: center;
+            }
+            
+            .category-btn {
+                width: 250px;
+            }
+        }
+    </style>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+</head>
+<body>
+    <div class="user-info">
+        Welcome, <%= user.name %>!
+    </div>
+    
+    <a href="/logout" class="logout-btn">
+        <i class="fas fa-sign-out-alt"></i> Logout
+    </a>
+
+    <div class="container">
+        <h1 class="logo">Nourish the Needy</h1>
+
+        <div class="selection-box">
+            <h2>Choose Your Category</h2>
+            <p class="subtitle">Select the type of donation you want to manage</p>
+            
+            <div class="category-buttons">
+                <a href="/food-dashboard" class="category-btn">
+                    <i class="fas fa-utensils"></i>
+                    <span>Food </span>
+                </a>
+                
+                <a href="/crop-dashboard" class="category-btn">
+                    <i class="fas fa-seedling"></i>
+                    <span>Crop </span>
+                </a>
+                
+                <a href="/user-dashboard" class="category-btn">
+                    <i class="fas fa-tachometer-alt"></i>
+                    <span>My Dashboard</span>
+                </a>
+            </div>
+        </div>
+    </div>
+</body>
+</html>

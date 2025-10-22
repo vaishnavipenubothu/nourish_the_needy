@@ -1,0 +1,13 @@
+erDiagram
+    users ||--o{ food_donations : "makes"
+    users ||--o{ crop_donations : "makes"
+    users ||--o{ food_requests : "requests"
+    users ||--o{ crop_orders : "orders"
+    users ||--o{ cart : "has"
+    users ||--o{ user_locations : "shares"
+    users ||--o{ geofence_alerts : "triggers"
+    food_donations ||--o{ food_requests : "is requested in"
+    crop_donations ||--o{ crop_orders : "is ordered in"
+    crop_donations ||--o{ cart : "is in"
+    food_donations ||--o{ geofence_alerts : "alert for"
+    crop_donations ||--o{ geofence_alerts : "alert for"

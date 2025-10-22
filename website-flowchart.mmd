@@ -1,0 +1,20 @@
+flowchart TD
+A([Start]) --> B[Home]
+B --> C{Redirect}
+C -->|To Login| D[Login]
+D <--> E[Register]
+D -->|Login Success| F[Category Selection]
+D --> Q[My Dashboard]
+Q --> R[My Donations]
+Q --> S[My Requests]
+Q --> T[Received Requests]
+F --> G[Food Dashboard]
+F --> H[Crop Dashboard]
+G --> I[Food Donations]
+I --> J[Food Requests]
+H --> K[Crop Donations]
+K --> L[Cart for crops]
+G --> M[Location]
+H --> M
+J --> M
+L --> M
